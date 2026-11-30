@@ -1,6 +1,9 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+<<<<<<< HEAD
 from django.utils import timezone
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 
 
 class Usuario(AbstractUser):
@@ -13,8 +16,11 @@ class Usuario(AbstractUser):
     rol = models.CharField(max_length=10, choices=ROLES, default='cliente')
     fecha_registro = models.DateTimeField(auto_now_add=True)
     activo = models.BooleanField(default=True)
+<<<<<<< HEAD
     # Verificación en 2 pasos por correo electrónico
     correo_verificado = models.BooleanField(default=False)
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 
     def __str__(self):
         return f"{self.username} ({self.rol})"
@@ -22,6 +28,7 @@ class Usuario(AbstractUser):
     def is_admin_store(self):
         return self.rol == 'admin' or self.is_staff
 
+<<<<<<< HEAD
     @property
     def correo_destino(self):
         """Dirección a la que se manda el código de verificación (el campo `correo`; si falta, el `email` de Django)."""
@@ -74,3 +81,24 @@ class EventoSeguridad(models.Model):
 
     def __str__(self):
         return f'{self.momento:%Y-%m-%d %H:%M} · {self.tipo} · {self.username}'
+=======
+
+class Administrador(models.Model):
+    nombre = models.CharField(max_length=150)
+    username = models.CharField(max_length=100, unique=True)
+    password = models.CharField(max_length=255)
+    correo = models.EmailField(blank=True)
+    activo = models.BooleanField(default=True)
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Admin: {self.username}"
+
+    def check_password(self, raw_password):
+        from django.contrib.auth.hashers import check_password
+        return check_password(raw_password, self.password)
+
+    def set_password(self, raw_password):
+        from django.contrib.auth.hashers import make_password
+        self.password = make_password(raw_password)
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35

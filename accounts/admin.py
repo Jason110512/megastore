@@ -1,6 +1,10 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+<<<<<<< HEAD
 from .models import CodigoVerificacion, EventoSeguridad, IntentoAcceso, Usuario
+=======
+from .models import Usuario
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 
 @admin.register(Usuario)
 class UsuarioAdmin(UserAdmin):
@@ -9,6 +13,7 @@ class UsuarioAdmin(UserAdmin):
     search_fields = ('username', 'nombre_completo', 'correo')
     ordering = ('-fecha_registro',)
     fieldsets = UserAdmin.fieldsets + (
+<<<<<<< HEAD
         ('Datos Mega Store', {'fields': ('nombre_completo', 'correo', 'rol', 'activo', 'correo_verificado')}),
     )
 
@@ -45,3 +50,7 @@ class CodigoVerificacionAdmin(SoloLectura):
     list_display = ('usuario', 'proposito', 'correo', 'creado', 'expira', 'intentos', 'usado')
     list_filter = ('proposito', 'usado')
     exclude = ('codigo_hash', 'sal')                    # nunca se muestran
+=======
+        ('Datos Mega Store', {'fields': ('nombre_completo', 'correo', 'rol', 'activo')}),
+    )
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35

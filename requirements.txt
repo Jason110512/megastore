@@ -1,6 +1,15 @@
 Django==4.2.7
 psycopg2-binary==2.9.9
+<<<<<<< HEAD
 Pillow==10.1.0
 django-crispy-forms==2.1
 crispy-bootstrap5==0.7
 whitenoise==6.6.0
+=======
+django-crispy-forms==2.1
+crispy-bootstrap5==0.7
+whitenoise==6.6.0
+gunicorn==21.2.0
+dj-database-url==2.1.0
+Pillow==10.4.0
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35

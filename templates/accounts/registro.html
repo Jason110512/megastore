@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<<<<<<< HEAD
 <script>try{if(JSON.parse(localStorage.getItem('megastore.a11y.v2')||'{}').dark===true)document.documentElement.classList.add('a11y-dark')}catch(e){}</script>
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mega Store – Registro</title>
@@ -79,12 +82,18 @@
       <input type="email" name="correo" placeholder="Correo Electrónico" value="{{ form.correo.value|default:'' }}" required>
       {% if form.correo.errors %}<div class="field-error">{{ form.correo.errors.0 }}</div>{% endif %}
     </div>
+<<<<<<< HEAD
     <div class="field-note" style="font-size:.78rem;opacity:.85;margin:-4px 0 12px;">Te enviaremos un código a tu correo para confirmarlo.</div>
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     <button type="submit" class="btn-register">Registrar</button>
   </form>
 
   <div class="login-link">¿Ya tienes cuenta? <a href="{% url 'login' %}">Ingresa aquí.</a></div>
 </div>
+<<<<<<< HEAD
 {% include 'chatbot/widget.html' %}
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 </body>
 </html>

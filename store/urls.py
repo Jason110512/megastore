@@ -4,6 +4,10 @@ from . import views
 urlpatterns = [
     # Cliente
     path('catalogo/', views.catalogo, name='catalogo'),
+<<<<<<< HEAD
+=======
+    path('catalogo/<int:pk>/', views.detalle_producto, name='detalle_producto'),
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     path('carrito/agregar/<int:producto_id>/', views.agregar_carrito, name='agregar_carrito'),
     path('carrito/quitar/<int:producto_id>/', views.quitar_carrito, name='quitar_carrito'),
     path('carrito/eliminar/<int:producto_id>/', views.eliminar_item_carrito, name='eliminar_item_carrito'),

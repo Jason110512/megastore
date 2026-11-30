@@ -10,6 +10,7 @@
 <a href="{% url 'ubicaciones' %}"><i class="fas fa-map-marker-alt"></i> Ubicaciones</a>
 {% endblock %}
 
+<<<<<<< HEAD
 {% block extra_css %}
 <style>
   .factura-card {
@@ -329,4 +330,27 @@ function imprimirFactura(id) {
   all.forEach(c => c.style.display = 'block');
 }
 </script>
+=======
+{% block content %}
+<div class="page-header"><h4>Mis Facturas</h4><p>Descarga tus comprobantes de compra</p></div>
+
+<table class="ms-table">
+  <thead>
+    <tr><th>Folio</th><th>Orden</th><th>Fecha</th><th>Total</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    {% for factura in facturas %}
+    <tr>
+      <td><strong>{{ factura.numero }}</strong></td>
+      <td>#{{ factura.orden.id }}</td>
+      <td>{{ factura.fecha_emision|date:"d/m/Y" }}</td>
+      <td><strong style="color:#e03e7c;">${{ factura.total|floatformat:0 }}</strong></td>
+      <td><button class="btn-outline-pink btn btn-sm" onclick="window.print()"><i class="fas fa-print me-1"></i>Imprimir</button></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" style="text-align:center;padding:40px;color:#bbb;">No tienes facturas aún.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 {% endblock %}

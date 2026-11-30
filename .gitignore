@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .env
 db.sqlite3
 venv/
@@ -6,3 +7,14 @@ __pycache__/
 media/
 staticfiles/
 backup_antes_chatbot_*/
+=======
+venv/
+__pycache__/
+*.pyc
+*.pyo
+staticfiles/
+media/
+*.sqlite3
+.env
+*.zip
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35

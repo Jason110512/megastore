@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import re
 
 from django import forms
@@ -20,6 +21,13 @@ def validar_correo(valor, excluir=None):
     return n
 
 
+=======
+from django import forms
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from .models import Usuario
+
+
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 class LoginForm(AuthenticationForm):
     username = forms.CharField(
         label='Usuario',
@@ -56,12 +64,17 @@ class RegistroForm(UserCreationForm):
         model = Usuario
         fields = ['nombre_completo', 'username', 'password1', 'password2', 'correo']
 
+<<<<<<< HEAD
     def clean_correo(self):
         return validar_correo(self.cleaned_data.get('correo'))
 
     def save(self, commit=True):
         user = super().save(commit=False)
         user.correo_verificado = False
+=======
+    def save(self, commit=True):
+        user = super().save(commit=False)
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
         user.nombre_completo = self.cleaned_data['nombre_completo']
         user.correo = self.cleaned_data['correo']
         user.email = self.cleaned_data['correo']
@@ -82,6 +95,7 @@ class UsuarioAdminForm(forms.ModelForm):
             'rol': forms.Select(attrs={'class': 'form-select'}),
             'activo': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
+<<<<<<< HEAD
 
     def clean_correo(self):
         valor = (self.cleaned_data.get('correo') or '').strip()
@@ -126,3 +140,5 @@ class CorreoForm(forms.Form):
 
     def clean_correo(self):
         return validar_correo(self.cleaned_data['correo'], excluir=self.usuario)
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35

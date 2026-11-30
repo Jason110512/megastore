@@ -10,25 +10,37 @@ from .decorators import admin_required
 from accounts.models import Usuario
 
 
+<<<<<<< HEAD
 # ─────────────────────────────────────────
 #  CATÁLOGO (público)
 # ─────────────────────────────────────────
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 def catalogo(request):
     query = request.GET.get('q', '')
     categoria_id = request.GET.get('categoria', '')
     productos = Producto.objects.filter(disponible=True).order_by('-fecha_creacion')
+<<<<<<< HEAD
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     if query:
         productos = productos.filter(Q(nombre__icontains=query) | Q(descripcion__icontains=query))
     if categoria_id:
         productos = productos.filter(categoria_id=categoria_id)
+<<<<<<< HEAD
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     paginator = Paginator(productos, 10)
     page = request.GET.get('page', 1)
     productos_page = paginator.get_page(page)
     categorias = Categoria.objects.all()
+<<<<<<< HEAD
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     carrito_items = {}
     if request.user.is_authenticated:
         try:
@@ -37,7 +49,10 @@ def catalogo(request):
                 carrito_items[item.producto_id] = item.cantidad
         except Carrito.DoesNotExist:
             pass
+<<<<<<< HEAD
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     return render(request, 'store/catalogo.html', {
         'productos': productos_page,
         'categorias': categorias,
@@ -46,16 +61,22 @@ def catalogo(request):
     })
 
 
+<<<<<<< HEAD
 # ─────────────────────────────────────────
 #  DETALLE PRODUCTO
 # ─────────────────────────────────────────
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 def detalle_producto(request, pk):
     producto = get_object_or_404(Producto, pk=pk, disponible=True)
     productos_relacionados = Producto.objects.filter(
         categoria=producto.categoria, disponible=True
     ).exclude(pk=pk)[:4]
+<<<<<<< HEAD
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     en_carrito = 0
     if request.user.is_authenticated:
         try:
@@ -65,7 +86,10 @@ def detalle_producto(request, pk):
                 en_carrito = item.cantidad
         except Carrito.DoesNotExist:
             pass
+<<<<<<< HEAD
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     return render(request, 'store/detalle_producto.html', {
         'producto': producto,
         'imagenes': producto.get_imagenes(),
@@ -76,10 +100,13 @@ def detalle_producto(request, pk):
     })
 
 
+<<<<<<< HEAD
 # ─────────────────────────────────────────
 #  CARRITO
 # ─────────────────────────────────────────
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 @login_required
 def agregar_carrito(request, producto_id):
     producto = get_object_or_404(Producto, id=producto_id, disponible=True)
@@ -129,10 +156,13 @@ def eliminar_item_carrito(request, producto_id):
     return redirect('envio')
 
 
+<<<<<<< HEAD
 # ─────────────────────────────────────────
 #  ENVÍO / CHECKOUT
 # ─────────────────────────────────────────
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 @login_required
 def envio(request):
     try:
@@ -141,6 +171,7 @@ def envio(request):
     except Carrito.DoesNotExist:
         messages.error(request, 'Tu carrito está vacío.')
         return redirect('catalogo')
+<<<<<<< HEAD
 
     if not items.exists():
         messages.error(request, 'Tu carrito está vacío.')
@@ -150,6 +181,14 @@ def envio(request):
     costo_envio = 100
     total = subtotal + costo_envio
 
+=======
+    if not items.exists():
+        messages.error(request, 'Tu carrito está vacío.')
+        return redirect('catalogo')
+    subtotal = carrito.total()
+    costo_envio = 100
+    total = subtotal + costo_envio
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     if request.method == 'POST':
         form = EnvioForm(request.POST)
         if form.is_valid():
@@ -181,7 +220,10 @@ def envio(request):
     else:
         nombre_inicial = request.user.nombre_completo or request.user.username
         form = EnvioForm(initial={'nombre_envio': nombre_inicial})
+<<<<<<< HEAD
 
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     return render(request, 'store/envio.html', {
         'form': form, 'items': items,
         'subtotal': subtotal, 'costo_envio': costo_envio, 'total': total,
@@ -200,6 +242,7 @@ def mis_ordenes(request):
 
 def mis_facturas(request):
     if request.session.get('es_admin'):
+<<<<<<< HEAD
         facturas = Factura.objects.select_related(
             'orden', 'orden__usuario'
         ).prefetch_related('orden__items__producto').all().order_by('-fecha_emision')
@@ -209,6 +252,13 @@ def mis_facturas(request):
     facturas = Factura.objects.select_related(
         'orden', 'orden__usuario'
     ).prefetch_related('orden__items__producto').filter(
+=======
+        facturas = Factura.objects.all().order_by('-fecha_emision')
+        return render(request, 'store/facturas.html', {'facturas': facturas})
+    if not request.user.is_authenticated:
+        return redirect('/accounts/login/')
+    facturas = Factura.objects.filter(
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
         orden__usuario=request.user
     ).order_by('-fecha_emision')
     return render(request, 'store/facturas.html', {'facturas': facturas})
@@ -218,9 +268,13 @@ def ubicaciones(request):
     return render(request, 'store/ubicaciones.html')
 
 
+<<<<<<< HEAD
 # ─────────────────────────────────────────
 #  ADMIN: DASHBOARD
 # ─────────────────────────────────────────
+=======
+# ── ADMIN ─────────────────────────────────────────────────────
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 
 @admin_required
 def admin_dashboard(request):
@@ -240,6 +294,7 @@ def admin_dashboard(request):
     })
 
 
+<<<<<<< HEAD
 # ─────────────────────────────────────────
 #  ADMIN: PRODUCTOS (con filtro categorías)
 # ─────────────────────────────────────────
@@ -274,12 +329,30 @@ def admin_productos(request):
         'categorias': categorias,
         'categoria_sel': categoria_sel,
         'disponible_sel': disponible_sel,
+=======
+@admin_required
+def admin_productos(request):
+    query = request.GET.get('q', '')
+    productos = Producto.objects.all().order_by('-fecha_creacion')
+    if query:
+        productos = productos.filter(
+            Q(nombre__icontains=query) | Q(categoria__nombre__icontains=query)
+        )
+    paginator = Paginator(productos, 10)
+    page = request.GET.get('page', 1)
+    productos_page = paginator.get_page(page)
+    return render(request, 'admin_panel/productos.html', {
+        'productos': productos_page, 'query': query,
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     })
 
 
 @admin_required
 def registrar_producto(request):
+<<<<<<< HEAD
     categorias = Categoria.objects.all()
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     if request.method == 'POST':
         form = ProductoForm(request.POST, request.FILES)
         if form.is_valid():
@@ -289,18 +362,29 @@ def registrar_producto(request):
             messages.success(request, f'Producto "{producto.nombre}" registrado.')
             return redirect('/admin/productos/')
         else:
+<<<<<<< HEAD
             messages.error(request, 'Corrige los errores del formulario.')
     else:
         form = ProductoForm(initial={'disponible': True})
     return render(request, 'admin_panel/registrar_producto.html', {
         'form': form, 'titulo': 'Registrar Producto', 'categorias': categorias,
+=======
+            messages.error(request, 'Corrige los errores.')
+    else:
+        form = ProductoForm(initial={'disponible': True})
+    return render(request, 'admin_panel/registrar_producto.html', {
+        'form': form, 'titulo': 'Registrar Producto',
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     })
 
 
 @admin_required
 def actualizar_producto(request, pk):
     producto = get_object_or_404(Producto, pk=pk)
+<<<<<<< HEAD
     categorias = Categoria.objects.all()
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     if request.method == 'POST':
         form = ProductoForm(request.POST, request.FILES, instance=producto)
         if form.is_valid():
@@ -312,8 +396,12 @@ def actualizar_producto(request, pk):
     else:
         form = ProductoForm(instance=producto)
     return render(request, 'admin_panel/registrar_producto.html', {
+<<<<<<< HEAD
         'form': form, 'titulo': 'Actualizar Producto',
         'producto': producto, 'categorias': categorias,
+=======
+        'form': form, 'titulo': 'Actualizar Producto', 'producto': producto,
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     })
 
 
@@ -330,6 +418,7 @@ def eliminar_producto(request, pk):
     })
 
 
+<<<<<<< HEAD
 # ─────────────────────────────────────────
 #  ADMIN: PEDIDOS
 # ─────────────────────────────────────────
@@ -343,6 +432,12 @@ def admin_pedidos(request):
     return render(request, 'admin_panel/pedidos.html', {
         'ordenes': ordenes, 'estado_sel': estado_sel,
     })
+=======
+@admin_required
+def admin_pedidos(request):
+    ordenes = Orden.objects.select_related('usuario').order_by('-fecha')
+    return render(request, 'admin_panel/pedidos.html', {'ordenes': ordenes})
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 
 
 @admin_required

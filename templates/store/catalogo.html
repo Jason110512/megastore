@@ -76,7 +76,11 @@
 
   <div style="flex:1;min-width:0;">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<<<<<<< HEAD
       <span style="font-weight:700;font-size:1rem;">{{ producto.nombre }}</span>
+=======
+      <a href="{% url 'detalle_producto' producto.id %}" style="font-weight:700;font-size:1rem;color:#2d1a2e;text-decoration:none;">{{ producto.nombre }}</a>
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
       <span style="color:#f59e0b;font-size:0.9rem;">
         {% for i in "12345" %}{% if forloop.counter <= producto.estrellas %}★{% else %}☆{% endif %}{% endfor %}
       </span>

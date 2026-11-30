@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<<<<<<< HEAD
 <script>try{if(JSON.parse(localStorage.getItem('megastore.a11y.v2')||'{}').dark===true)document.documentElement.classList.add('a11y-dark')}catch(e){}</script>
+=======
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{% block title %}Mega Store{% endblock %}</title>
@@ -12,9 +15,17 @@
 <link rel="stylesheet" href="{% static 'css/main.css' %}">
 <style>
   :root {
+<<<<<<< HEAD
     --pink-light:#f9c6e0; --pink-mid:#f06fa1; --pink-dark:#e03e7c;
     --pink-deep:#c0246a; --purple:#8b5cf6; --purple-light:#c4b5fd;
     --purple-soft:#e8e0f5; --text-dark:#2d1a2e; --text-mid:#5a4060;
+=======
+    --pink-light: #f9c6e0; --pink-mid: #f06fa1; --pink-dark: #e03e7c;
+    --pink-deep: #c0246a; --purple: #8b5cf6; --purple-light: #c4b5fd;
+    --purple-soft: #e8e0f5; --sidebar-bg: linear-gradient(180deg,#f272a8 0%,#e03e7c 60%,#c0246a 100%);
+    --header-bg: linear-gradient(90deg,#f272a8,#e879a8); --white:#fff;
+    --text-dark:#2d1a2e; --text-mid:#5a4060;
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     --card-shadow:0 4px 20px rgba(224,62,124,0.13); --radius:14px;
   }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -22,6 +33,7 @@
 
   /* SIDEBAR */
   .sidebar {
+<<<<<<< HEAD
     width:240px; min-height:100vh;
     background:linear-gradient(180deg,#f272a8 0%,#e03e7c 60%,#c0246a 100%);
     display:flex; flex-direction:column; position:fixed; top:0; left:0; z-index:200;
@@ -40,28 +52,53 @@
   .sidebar-nav a {
     display:flex; align-items:center; gap:12px; padding:12px 20px;
     color:rgba(255,255,255,0.88); text-decoration:none; font-size:0.88rem; font-weight:500;
+=======
+    width:240px; min-height:100vh; background:var(--sidebar-bg);
+    display:flex; flex-direction:column; position:fixed; top:0; left:0; z-index:200;
+    box-shadow:4px 0 20px rgba(192,36,106,0.18);
+  }
+  .sidebar-brand { padding:20px 16px; border-bottom:1px solid rgba(255,255,255,0.2); }
+  .sidebar-brand .brand-title { font-family:'Playfair Display',serif; font-size:1.4rem; color:white; line-height:1.1; }
+  .sidebar-nav { flex:1; padding:12px 0; overflow-y:auto; }
+  .sidebar-nav a {
+    display:flex; align-items:center; gap:12px; padding:12px 20px;
+    color:rgba(255,255,255,0.88); text-decoration:none; font-size:0.9rem; font-weight:500;
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     transition:all 0.2s; border-left:3px solid transparent;
   }
   .sidebar-nav a:hover, .sidebar-nav a.active {
     background:rgba(255,255,255,0.18); color:white; border-left-color:white;
   }
+<<<<<<< HEAD
   .sidebar-nav a i { width:18px; text-align:center; font-size:0.95rem; }
   .sidebar-logout { padding:14px 16px; }
   .sidebar-logout a {
     display:block; text-align:center; background:white; color:var(--pink-dark);
     padding:10px; border-radius:10px; font-weight:600; text-decoration:none;
     transition:all 0.2s; font-size:0.88rem;
+=======
+  .sidebar-nav a i { width:20px; text-align:center; font-size:1rem; }
+  .sidebar-logout { padding:16px; }
+  .sidebar-logout a {
+    display:block; text-align:center; background:white; color:var(--pink-dark);
+    padding:10px; border-radius:10px; font-weight:600; text-decoration:none; transition:all 0.2s;
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
   }
   .sidebar-logout a:hover { background:var(--pink-light); }
 
   /* TOPBAR */
   .topbar {
+<<<<<<< HEAD
     background:linear-gradient(90deg,#f272a8,#e879a8);
     padding:0 20px; height:62px;
+=======
+    background:var(--header-bg); padding:0 28px; height:64px;
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     display:flex; align-items:center; justify-content:space-between;
     box-shadow:0 2px 12px rgba(192,36,106,0.15); position:sticky; top:0; z-index:90;
   }
   .topbar-left { display:flex; align-items:center; gap:10px; }
+<<<<<<< HEAD
   .topbar-title { color:white; font-size:1.05rem; font-weight:600; }
   .topbar-icons { display:flex; align-items:center; gap:12px; }
   .topbar-icons a { color:white; font-size:1.05rem; position:relative; text-decoration:none; }
@@ -69,10 +106,20 @@
     position:absolute; top:-6px; right:-8px; background:#ff4444;
     color:white; border-radius:50%; width:17px; height:17px;
     font-size:0.62rem; display:flex; align-items:center; justify-content:center; font-weight:700;
+=======
+  .topbar-title { color:white; font-size:1.15rem; font-weight:600; }
+  .topbar-icons { display:flex; align-items:center; gap:14px; }
+  .topbar-icons a { color:white; font-size:1.1rem; position:relative; text-decoration:none; }
+  .badge-cart {
+    position:absolute; top:-6px; right:-8px; background:#ff4444;
+    color:white; border-radius:50%; width:18px; height:18px;
+    font-size:0.65rem; display:flex; align-items:center; justify-content:center; font-weight:700;
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
   }
 
   /* MAIN */
   .main-wrapper { margin-left:240px; min-height:100vh; }
+<<<<<<< HEAD
   .main-content { padding:24px; }
 
   /* CARDS */
@@ -91,10 +138,31 @@
   .ms-table { width:100%; border-collapse:collapse; background:white; border-radius:var(--radius); overflow:hidden; box-shadow:var(--card-shadow); }
   .ms-table th { background:var(--purple-soft); color:var(--purple); font-weight:600; font-size:0.82rem; padding:13px 14px; text-align:left; }
   .ms-table td { padding:12px 14px; border-bottom:1px solid #f3e8f5; font-size:0.85rem; vertical-align:middle; }
+=======
+  .main-content { padding:28px; }
+
+  /* CARDS */
+  .stat-card {
+    background:white; border-radius:var(--radius); padding:22px 24px;
+    box-shadow:var(--card-shadow); display:flex; align-items:center; gap:16px;
+    border:1px solid rgba(224,62,124,0.08);
+  }
+  .stat-icon { width:52px; height:52px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; }
+  .stat-icon.pink { background:var(--pink-light); color:var(--pink-dark); }
+  .stat-icon.purple { background:var(--purple-soft); color:var(--purple); }
+  .stat-value { font-size:1.8rem; font-weight:700; color:var(--text-dark); line-height:1; }
+  .stat-label { font-size:0.82rem; color:var(--text-mid); margin-top:2px; }
+
+  /* TABLE */
+  .ms-table { width:100%; border-collapse:collapse; background:white; border-radius:var(--radius); overflow:hidden; box-shadow:var(--card-shadow); }
+  .ms-table th { background:var(--purple-soft); color:var(--purple); font-weight:600; font-size:0.85rem; padding:14px 16px; text-align:left; }
+  .ms-table td { padding:13px 16px; border-bottom:1px solid #f3e8f5; font-size:0.88rem; vertical-align:middle; }
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
   .ms-table tr:last-child td { border-bottom:none; }
   .ms-table tr:hover td { background:#fdf5fa; }
 
   /* BUTTONS */
+<<<<<<< HEAD
   .btn-pink { background:var(--pink-dark); color:white; border:none; border-radius:8px; padding:8px 18px; font-weight:600; font-size:0.85rem; cursor:pointer; transition:all 0.2s; }
   .btn-pink:hover { background:var(--pink-deep); color:white; }
   .btn-outline-pink { background:transparent; color:var(--pink-dark); border:2px solid var(--pink-dark); border-radius:8px; padding:6px 14px; font-weight:600; font-size:0.82rem; cursor:pointer; transition:all 0.2s; }
@@ -118,10 +186,37 @@
     width:72px; height:72px; border-radius:12px; flex-shrink:0;
     background:#f0eaf8; display:flex; align-items:center;
     justify-content:center; color:#8b5cf6; font-size:1.8rem; overflow:hidden;
+=======
+  .btn-pink { background:var(--pink-dark); color:white; border:none; border-radius:8px; padding:8px 20px; font-weight:600; font-size:0.88rem; cursor:pointer; transition:all 0.2s; }
+  .btn-pink:hover { background:var(--pink-deep); color:white; }
+  .btn-outline-pink { background:transparent; color:var(--pink-dark); border:2px solid var(--pink-dark); border-radius:8px; padding:6px 16px; font-weight:600; font-size:0.85rem; cursor:pointer; transition:all 0.2s; }
+  .btn-outline-pink:hover { background:var(--pink-dark); color:white; }
+  .btn-purple { background:var(--purple); color:white; border:none; border-radius:8px; padding:8px 20px; font-weight:600; font-size:0.88rem; }
+  .btn-danger-ms { background:#ef4444; color:white; border:none; border-radius:8px; padding:7px 16px; font-size:0.85rem; font-weight:600; cursor:pointer; }
+
+  /* PAGE HEADER */
+  .page-header { background:white; border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; box-shadow:var(--card-shadow); }
+  .page-header h4 { font-weight:700; color:var(--text-dark); margin:0; }
+  .page-header p { font-size:0.85rem; color:var(--text-mid); margin:4px 0 0; }
+
+  /* PRODUCT CARD */
+  .product-card {
+    background:white; border-radius:14px; padding:18px; margin-bottom:14px;
+    box-shadow:0 4px 20px rgba(224,62,124,0.10); display:flex; align-items:center;
+    gap:18px; transition:box-shadow 0.2s,transform 0.2s;
+    border:1px solid rgba(224,62,124,0.06);
+  }
+  .product-card:hover { box-shadow:0 8px 32px rgba(224,62,124,0.18); transform:translateY(-2px); }
+  .product-thumb {
+    width:80px; height:80px; border-radius:12px; flex-shrink:0;
+    background:#f0eaf8; display:flex; align-items:center;
+    justify-content:center; color:#8b5cf6; font-size:2rem; overflow:hidden;
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
   }
   .product-thumb img { width:100%; height:100%; object-fit:cover; border-radius:12px; }
 
   /* ALERTS */
+<<<<<<< HEAD
   .alert { border-radius:10px; font-size:0.85rem; }
 
   /* STATUS BADGES */
@@ -131,6 +226,21 @@
   .badge-entregado { background:#e0e7ff; color:#3730a3; }
   .badge-cancelado { background:#fee2e2; color:#991b1b; }
   .status-badge { padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:600; }
+=======
+  .alert { border-radius:10px; font-size:0.88rem; }
+
+  /* STATUS BADGES */
+  .badge-pendiente { background:#fef3c7; color:#92400e; }
+  .badge-aprobado { background:#d1fae5; color:#065f46; }
+  .badge-enviado { background:#dbeafe; color:#1e40af; }
+  .badge-entregado { background:#e0e7ff; color:#3730a3; }
+  .badge-cancelado { background:#fee2e2; color:#991b1b; }
+  .status-badge { padding:4px 12px; border-radius:20px; font-size:0.78rem; font-weight:600; }
+
+  /* MODAL */
+  .modal-confirm { position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:999; display:flex; align-items:center; justify-content:center; }
+  .modal-box { background:white; border-radius:18px; padding:36px 32px; max-width:420px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.2); }
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 
   /* HAMBURGER */
   .hamburger-btn {
@@ -147,6 +257,7 @@
 
   /* RESPONSIVE */
   @media (max-width:768px) {
+<<<<<<< HEAD
     .sidebar { transform:translateX(-100%); }
     .sidebar.open { transform:translateX(0); }
     .main-wrapper { margin-left:0 !important; }
@@ -158,6 +269,24 @@
     .page-header { padding:14px 16px; }
   }
   @media (min-width:769px) and (max-width:992px) {
+=======
+    .sidebar { transform:translateX(-100%); transition:transform 0.3s ease; width:240px; }
+    .sidebar.open { transform:translateX(0); }
+    .main-wrapper { margin-left:0 !important; }
+    .topbar { padding:0 14px; }
+    .topbar-title { font-size:0.95rem; }
+    .hamburger-btn { display:flex; }
+    .main-content { padding:14px; }
+    .stat-value { font-size:1.4rem; }
+    .ms-table th, .ms-table td { padding:10px 10px; font-size:0.78rem; }
+    .product-card { padding:12px; gap:12px; }
+    .product-thumb { width:60px; height:60px; }
+    .page-header { padding:14px 16px; }
+    .page-header h4 { font-size:0.95rem; }
+    .sidebar-logout { padding:12px; }
+  }
+  @media (max-width:992px) and (min-width:769px) {
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
     .sidebar { width:200px; }
     .main-wrapper { margin-left:200px; }
   }
@@ -166,12 +295,17 @@
 </head>
 <body>
 
+<<<<<<< HEAD
+=======
+<!-- Overlay para móvil -->
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
 {% block body %}
 <div style="display:flex;">
   <!-- SIDEBAR -->
   <nav class="sidebar" id="sidebar">
+<<<<<<< HEAD
     <!-- Logo clickeable → catálogo -->
     <a href="{% url 'catalogo' %}" class="sidebar-brand">
       <div style="display:flex;align-items:center;gap:10px;">
@@ -189,6 +323,19 @@
 
     <div class="sidebar-logout">
       {% if request.user.is_authenticated or request.session.es_admin %}
+=======
+    <div class="sidebar-brand">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <i class="fas fa-shopping-bag" style="color:white;font-size:1.6rem;"></i>
+        <div class="brand-title">MEGA<br>STORE</div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      {% block sidebar_nav %}{% endblock %}
+    </div>
+    <div class="sidebar-logout">
+      {% if request.user.is_authenticated %}
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
         <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Salir</a>
       {% else %}
         <a href="{% url 'login' %}"><i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión</a>
@@ -216,6 +363,7 @@
           <a href="{% url 'perfil' %}" title="Mi perfil">
             <i class="fas fa-user-circle"></i>
           </a>
+<<<<<<< HEAD
         {% elif request.session.es_admin %}
           <a href="{% url 'admin_pedidos' %}" title="Pedidos">
             <i class="fas fa-bell"></i>
@@ -228,6 +376,13 @@
             <i class="fas fa-sign-in-alt me-1"></i>Login
           </a>
           <a href="{% url 'registro' %}" style="background:#e03e7c;color:white;padding:6px 14px;border-radius:20px;font-weight:700;font-size:0.78rem;text-decoration:none;">
+=======
+        {% else %}
+          <a href="{% url 'login' %}" style="background:white;color:#e03e7c;padding:6px 14px;border-radius:20px;font-weight:700;font-size:0.8rem;">
+            <i class="fas fa-sign-in-alt me-1"></i>Login
+          </a>
+          <a href="{% url 'registro' %}" style="background:#e03e7c;color:white;padding:6px 14px;border-radius:20px;font-weight:700;font-size:0.8rem;">
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
             <i class="fas fa-user-plus me-1"></i>Registro
           </a>
         {% endif %}
@@ -253,18 +408,30 @@
 <script src="{% static 'js/main.js' %}"></script>
 <script>
 function toggleSidebar() {
+<<<<<<< HEAD
   document.getElementById('sidebar').classList.toggle('open');
   document.getElementById('sidebarOverlay').classList.toggle('show');
+=======
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 }
 function closeSidebar() {
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('sidebarOverlay').classList.remove('show');
 }
+<<<<<<< HEAD
+=======
+// Cerrar sidebar al hacer click en un link (móvil)
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 document.querySelectorAll('.sidebar-nav a').forEach(link => {
   link.addEventListener('click', () => {
     if (window.innerWidth <= 768) closeSidebar();
   });
 });
+<<<<<<< HEAD
 // Auto-dismiss alerts
 document.querySelectorAll('.alert').forEach(a => {
   setTimeout(() => bootstrap.Alert.getOrCreateInstance(a)?.close(), 4000);
@@ -272,5 +439,9 @@ document.querySelectorAll('.alert').forEach(a => {
 </script>
 {% block extra_js %}{% endblock %}
 {% include 'chatbot/widget.html' %}
+=======
+</script>
+{% block extra_js %}{% endblock %}
+>>>>>>> e9e4bc133ac0e615a199ab06503e724d68879b35
 </body>
 </html>
