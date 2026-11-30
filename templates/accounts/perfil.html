@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Mi perfil – Mega Store{% endblock %}
+{% block topbar_title %}Mi perfil{% endblock %}
+
+{% block sidebar_nav %}
+<a href="{% url 'catalogo' %}"><i class="fas fa-home"></i> Home</a>
+<a href="{% url 'mis_ordenes' %}"><i class="fas fa-clipboard-list"></i> Ordenes</a>
+<a href="{% url 'mis_facturas' %}"><i class="fas fa-file-invoice"></i> Facturas</a>
+<a href="{% url 'ubicaciones' %}"><i class="fas fa-map-marker-alt"></i> Ubicaciones</a>
+{% if request.user.is_admin_store %}<a href="{% url 'admin_dashboard' %}"><i class="fas fa-chart-line"></i> Panel admin</a>{% endif %}
+<a href="{% url 'perfil' %}" class="active"><i class="fas fa-user-circle"></i> Mi perfil</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h4><i class="fas fa-user-circle me-2" style="color:#e03e7c;"></i>Mi perfil</h4>
+  <p>Usuario: <strong>{{ request.user.username }}</strong> · Rol: {{ request.user.get_rol_display }}</p>
+</div>
+<div class="row"><div class="col-lg-6">
+  <div style="background:white;border-radius:14px;padding:24px;box-shadow:0 4px 20px rgba(224,62,124,0.08);">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.nombre_completo.id_for_label }}">Nombre completo</label>
+        {{ form.nombre_completo }}
+        {% for e in form.nombre_completo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input class="form-control" type="email" value="{{ request.user.correo_destino }}" disabled>
+        <div class="form-text">Es tu correo de verificación en 2 pasos; por seguridad no se cambia desde aquí. Para cambiarlo comunícate con una sucursal.</div>
+      </div>
+      <button type="submit" class="btn-pink"><i class="fas fa-save me-1"></i>Guardar cambios</button>
+      <a href="{% url 'password_reset' %}" class="btn-outline-pink ms-2" style="text-decoration:none;">Cambiar contraseña</a>
+    </form>
+  </div>
+</div></div>
+{% endblock %}

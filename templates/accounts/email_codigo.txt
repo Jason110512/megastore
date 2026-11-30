@@ -1,0 +1,10 @@
+Mega Store
+
+{% if proposito == 'registro' %}Para confirmar tu correo{% else %}Para iniciar sesión{% endif %} escribe este código:
+
+    {{ codigo }}
+
+Vence en {{ minutos }} minutos y solo sirve una vez.
+Nunca lo compartas con nadie, ni siquiera con Mega Store.
+
+Si tú no lo pediste, ignora este mensaje: tu cuenta sigue protegida y nadie puede entrar sin este código.

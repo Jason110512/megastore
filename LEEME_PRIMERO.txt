@@ -1,0 +1,52 @@
+MEGA STORE + CHATBOT "MEGA"  ·  LISTO PARA CORRER
+==================================================
+
+REQUISITO: tener Python 3.10 o superior (https://www.python.org). En Windows marca "Add Python to PATH".
+No necesitas instalar PostgreSQL: este paquete corre con SQLite.
+
+1) Descomprime el zip.
+2) Abre la carpeta "megastore" y ejecuta:
+      Windows : doble clic en  correr.bat
+      Linux/Mac: en una terminal ->  bash correr.sh
+   (la primera vez tarda un poco porque instala las dependencias)
+3) Abre http://localhost:8000
+
+USUARIOS DE PRUEBA
+   Cliente : cliente1 / cliente123
+   Admin   : admin / admin123
+
+EL CHATBOT
+   Es el botón rosa de abajo a la derecha. Pruébalo con:
+      cuanto cuesta el iphone
+      agrega 2 audifonos sony
+      mi carrito
+      algo de menos de 1000
+   Con el usuario admin:  resumen de ventas · pedidos pendientes · stock bajo
+   Más detalles en README_CHATBOT.md
+
+SEGURIDAD (verificación por correo, 2 pasos, timeout y bloqueo)
+   Al iniciar sesión se pide, además de la contraseña, un CÓDIGO que llega al CORREO ELECTRÓNICO.
+   La primera vez te pide confirmar tu correo. Mientras no llenes el archivo .env, el código APARECE EN PANTALLA
+   (MODO DESARROLLO) y también en la ventana negra. Tu sesión se cierra a los 15 min sin actividad (con aviso) y tras
+   5 contraseñas malas se bloquea la cuenta 15 min.
+   Guía completa y cómo demostrarlo en la evaluación:  README_SEGURIDAD.md
+   PARA QUE LLEGUEN CORREOS DE VERDAD (Gmail u otro):  README_CORREO.md   (comando de prueba: python manage.py probar_correo)
+
+ACCESIBILIDAD
+   Botón morado (junto al del chat), en todas las páginas. Permite:
+      Tamaño del texto 100-200%  ·  Contraste 100-200% (alto contraste real, con bordes)  ·  Tamaño del cursor (5 niveles)  ·  Velocidad de lectura
+      Modo nocturno (tema oscuro de la marca)  ·  Escala de grises  ·  Guía de lectura
+      LEER EN VOZ ALTA (automático)  ·  Leer lo que señalo   (y "Restablecer todo")
+   Los cuatro primeros son escalables (deslizadores). Se guardan y valen en todas las páginas.
+   La voz es la del navegador: usa Chrome o Edge, con una voz en español instalada. Si el navegador
+   pide un clic para hablar, aparece el aviso "Toca la pantalla para escuchar".
+
+LOGIN
+   Tiene dos diseños: CLARO (nuevo) en modo normal, y el OSCURO original cuando activas el Modo nocturno.
+
+OTRAS COSAS
+   * Para usar PostgreSQL en vez de SQLite: sigue README.md y arranca con
+     "python manage.py runserver" (sin correr.bat). Los datos de SQLite viven en db.sqlite3.
+   * Pruebas del chatbot:  python manage.py test chatbot
+   * Se agregó una página sencilla "Mi perfil" (/accounts/perfil/) porque tu base.html nueva la enlaza.
+     Si tu proyecto real ya tiene una, usa la tuya.

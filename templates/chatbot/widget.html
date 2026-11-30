@@ -1,0 +1,11 @@
+{% load static %}{# Widgets flotantes: asistente virtual (chat) + panel de accesibilidad. Incluir con {% include 'chatbot/widget.html' %} antes de </body>. #}
+<div id="mgb-root"
+     data-history-url="{% url 'chatbot_history' %}"
+     data-message-url="{% url 'chatbot_message' %}"
+     data-reset-url="{% url 'chatbot_reset' %}"
+     data-csrf="{{ csrf_token }}"></div>
+<link rel="stylesheet" href="{% static 'css/accesibilidad.css' %}">
+<link rel="stylesheet" href="{% static 'css/chatbot.css' %}">
+<script src="{% static 'js/accesibilidad.js' %}"></script>
+<script src="{% static 'js/chatbot.js' %}" defer></script>
+<script src="{% static 'js/sesion.js' %}" defer></script>

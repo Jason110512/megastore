@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>try{if(JSON.parse(localStorage.getItem('megastore.a11y.v2')||'{}').dark===true)document.documentElement.classList.add('a11y-dark')}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mega Store – Iniciar Sesión</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  background: #0f0f1a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Fondo animado */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(224,62,124,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 50% 80%, rgba(240,111,161,0.1) 0%, transparent 60%);
+  z-index:0;
+}
+
+.bubbles {
+  position:fixed; inset:0; z-index:0; overflow:hidden;
+}
+.bubble {
+  position:absolute; border-radius:50%;
+  background: rgba(224,62,124,0.08);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0%   { transform:translateY(100vh) scale(0); opacity:0; }
+  10%  { opacity:1; }
+  90%  { opacity:0.5; }
+  100% { transform:translateY(-100px) scale(1); opacity:0; }
+}
+
+.login-container {
+  position:relative; z-index:1;
+  width:100%; max-width:420px;
+}
+
+.login-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 40px 36px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.logo-section {
+  text-align:center;
+  margin-bottom:32px;
+}
+.logo-icon {
+  width:70px; height:70px;
+  background: linear-gradient(135deg,#e03e7c,#8b5cf6);
+  border-radius:18px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.8rem;
+  margin:0 auto 12px;
+  box-shadow: 0 8px 24px rgba(224,62,124,0.4);
+}
+.logo-title {
+  font-size:1.4rem; font-weight:900;
+  background: linear-gradient(135deg,#f06fa1,#c4b5fd);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  letter-spacing:1px;
+}
+.logo-sub { font-size:0.78rem; color:rgba(255,255,255,0.4); margin-top:2px; }
+
+.card-title { font-size:1.1rem; font-weight:700; color:white; margin-bottom:4px; }
+.card-sub   { font-size:0.82rem; color:rgba(255,255,255,0.4); margin-bottom:24px; }
+
+.input-wrap {
+  position:relative; margin-bottom:14px;
+}
+.input-wrap i {
+  position:absolute; left:16px; top:50%; transform:translateY(-50%);
+  color:rgba(255,255,255,0.3); font-size:0.9rem; z-index:1;
+}
+.input-wrap input {
+  width:100%;
+  padding:13px 16px 13px 44px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius:12px;
+  color:white;
+  font-size:0.92rem;
+  font-family:'Poppins',sans-serif;
+  outline:none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.input-wrap input::placeholder { color:rgba(255,255,255,0.25); }
+.input-wrap input:focus {
+  border-color:rgba(224,62,124,0.6);
+  background: rgba(255,255,255,0.1);
+}
+.toggle-pass {
+  position:absolute; right:14px; top:50%; transform:translateY(-50%);
+  cursor:pointer; color:rgba(255,255,255,0.3);
+  transition:color 0.2s;
+}
+.toggle-pass:hover { color:rgba(255,255,255,0.6); }
+
+.btn-login {
+  width:100%; padding:13px;
+  background: linear-gradient(135deg,#e03e7c,#8b5cf6);
+  color:white; border:none; border-radius:12px;
+  font-size:0.95rem; font-weight:700;
+  font-family:'Poppins',sans-serif;
+  cursor:pointer; margin-top:6px;
+  transition: opacity 0.2s, transform 0.1s;
+  box-shadow: 0 4px 20px rgba(224,62,124,0.4);
+}
+.btn-login:hover { opacity:0.9; transform:translateY(-1px); }
+.btn-login:active { transform:translateY(0); }
+
+.divider {
+  display:flex; align-items:center; gap:12px;
+  margin:18px 0;
+}
+.divider span { flex:1; height:1px; background:rgba(255,255,255,0.1); }
+.divider p { font-size:0.75rem; color:rgba(255,255,255,0.25); white-space:nowrap; }
+
+.links { text-align:center; font-size:0.82rem; color:rgba(255,255,255,0.35); margin-top:12px; }
+.links a { color:#f06fa1; text-decoration:none; font-weight:600; }
+.links a:hover { color:#f9c6e0; }
+
+.error-msg {
+  background:rgba(239,68,68,0.15);
+  border:1px solid rgba(239,68,68,0.3);
+  color:#fca5a5;
+  border-radius:10px; padding:10px 14px;
+  font-size:0.82rem; margin-bottom:16px;
+}
+
+/* Tabs cliente / admin */
+.login-tabs {
+  display:flex; gap:4px; margin-bottom:24px;
+  background: rgba(255,255,255,0.05);
+  border-radius:12px; padding:4px;
+}
+.login-tab {
+  flex:1; padding:8px; border:none; border-radius:10px;
+  font-family:'Poppins',sans-serif; font-size:0.82rem; font-weight:600;
+  cursor:pointer; transition:all 0.2s;
+  background:transparent; color:rgba(255,255,255,0.35);
+}
+.login-tab.activo {
+  background: linear-gradient(135deg,#e03e7c,#8b5cf6);
+  color:white; box-shadow:0 2px 10px rgba(224,62,124,0.3);
+}
+
+@media (max-width:480px) {
+  .login-card { padding:28px 22px; }
+  .logo-icon { width:58px; height:58px; font-size:1.5rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TEMA CLARO (nuevo). El diseño oscuro de arriba se conserva tal cual: se usa cuando el
+   usuario activa el «Modo nocturno» del panel de accesibilidad (la clase a11y-dark en <html>).
+   ═══════════════════════════════════════════════════════════════════════════ */
+html:not(.a11y-dark) body { background:linear-gradient(135deg,#fff7fb 0%,#fde4f0 55%,#f3e8ff 100%); }
+html:not(.a11y-dark) body::before {
+  background: radial-gradient(ellipse at 15% 20%, rgba(240,111,161,0.35) 0%, transparent 55%),
+              radial-gradient(ellipse at 85% 80%, rgba(139,92,246,0.22) 0%, transparent 55%),
+              radial-gradient(ellipse at 80% 10%, rgba(224,62,124,0.18) 0%, transparent 50%);
+}
+html:not(.a11y-dark) .bubble { background:rgba(224,62,124,0.12); }
+html:not(.a11y-dark) .login-card {
+  background:rgba(255,255,255,0.94); border:1px solid rgba(224,62,124,0.14);
+  box-shadow:0 25px 60px rgba(224,62,124,0.18), inset 0 2px 0 #fff;
+}
+html:not(.a11y-dark) .logo-title {
+  background:linear-gradient(135deg,#d6336c,#7c3aed);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+html:not(.a11y-dark) .logo-sub, html:not(.a11y-dark) .card-sub, html:not(.a11y-dark) .divider p, html:not(.a11y-dark) .links { color:#6f5470; }
+html:not(.a11y-dark) .card-title { color:#2d1a2e; }
+html:not(.a11y-dark) .input-wrap i, html:not(.a11y-dark) .toggle-pass { color:#a8588a; }
+html:not(.a11y-dark) .toggle-pass:hover { color:#e03e7c; }
+html:not(.a11y-dark) .input-wrap input { background:#fdf0f7; border:1.5px solid #f0c4da; color:#2d1a2e; }
+html:not(.a11y-dark) .input-wrap input::placeholder { color:#7a5f7b; }
+html:not(.a11y-dark) .input-wrap input:focus { background:#fff; border-color:#e03e7c; box-shadow:0 0 0 4px rgba(224,62,124,0.16); }
+html:not(.a11y-dark) .btn-login { background:linear-gradient(135deg,#d61f69,#7c3aed); box-shadow:0 8px 22px rgba(214,31,105,0.35); }
+html:not(.a11y-dark) .divider span { background:#f0c4da; }
+html:not(.a11y-dark) .links a { color:#b8135b; }
+html:not(.a11y-dark) .links a:hover { color:#7c3aed; }
+html:not(.a11y-dark) .error-msg { background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; }
+html:not(.a11y-dark) .login-tabs { background:#fdf0f7; }
+html:not(.a11y-dark) .login-tab { color:#6f5470; }
+html:not(.a11y-dark) .login-tab.activo { background:linear-gradient(135deg,#d61f69,#7c3aed); color:#fff; box-shadow:0 4px 14px rgba(214,31,105,0.3); }
+
+/* ── pantallas de verificación por correo (comparten el diseño del login) ── */
+.code-input { text-align:center; letter-spacing:.55em; font-size:1.6rem !important; padding:14px 14px 14px calc(14px + .55em) !important; }
+.dev-box { background:rgba(250,204,21,0.12); border:1px dashed rgba(250,204,21,0.6); color:#fde68a; border-radius:12px; padding:10px 12px; font-size:.85rem; margin-bottom:14px; line-height:1.4; }
+.dev-box b { font-size:1.35rem; letter-spacing:.25em; display:block; margin-top:2px; }
+.btn-link { background:none; border:0; color:#f472b6; font-weight:600; cursor:pointer; padding:8px 4px; font-family:inherit; font-size:.9rem; }
+.btn-link:disabled { opacity:.55; cursor:not-allowed; }
+.resend { text-align:center; margin-top:14px; color:rgba(255,255,255,0.6); font-size:.85rem; }
+.sub-note { color:rgba(255,255,255,0.6); font-size:.78rem; text-align:center; margin-top:10px; line-height:1.4; }
+html:not(.a11y-dark) .dev-box { background:#fffbeb; border-color:#f59e0b; color:#78350f; }
+html:not(.a11y-dark) .btn-link { color:#b8135b; }
+html:not(.a11y-dark) .resend, html:not(.a11y-dark) .sub-note { color:#6f5470; }
+</style>
+</head>
+<body data-a11y-own-theme>
+
+<!-- Burbujas de fondo -->
+<div class="bubbles" id="bubbles"></div>
+
+<div class="login-container">
+  <div class="login-card">
+    <div class="logo-section">
+      <div class="logo-icon">🛍️</div>
+      <div class="logo-title">MEGA STORE</div>
+      <div class="logo-sub">Tu tienda de confianza</div>
+    </div>
+
+    <div class="card-title">Protege tu cuenta</div>
+    <div class="card-sub">Confirma tu correo electrónico. Te enviaremos un código para verificarlo y, después, cada vez que inicies sesión.</div>
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="error-msg"><i class="fas fa-exclamation-circle me-2"></i>{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'agregar_correo' %}">
+      {% csrf_token %}
+      <div class="input-wrap">
+        <i class="fas fa-envelope"></i>
+        <input type="email" name="correo" placeholder="Correo electrónico" value="{{ form.correo.value|default:'' }}" required autocomplete="email" inputmode="email" autofocus>
+      </div>
+      {% if form.correo.errors %}<div class="error-msg"><i class="fas fa-exclamation-circle me-2"></i>{{ form.correo.errors.0 }}</div>{% endif %}
+      <button type="submit" class="btn-login"><i class="fas fa-paper-plane me-2"></i>Enviar código</button>
+    </form>
+    <div class="links" style="margin-top:16px;"><a href="{% url 'login' %}?cancelar=1">Cancelar</a></div>
+    <div class="sub-note">Solo usaremos tu correo para verificar tu identidad y para recuperar tu contraseña.</div>
+  </div>
+</div>
+
+<script>
+// Burbujas animadas
+const bubbles = document.getElementById('bubbles');
+for (let i = 0; i < 12; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random() * 80 + 20;
+  b.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*15+10}s;
+    animation-delay:${Math.random()*10}s;
+    opacity:${Math.random()*0.3+0.05};
+  `;
+  bubbles.appendChild(b);
+}
+
+function togglePass() {
+  const inp = document.getElementById('passInput');
+  const icon = document.getElementById('eyeIcon');
+  if (inp.type==='password') { inp.type='text'; icon.className='fas fa-eye'; }
+  else { inp.type='password'; icon.className='fas fa-eye-slash'; }
+}
+</script>
+{% include 'chatbot/widget.html' %}
+</body>
+</html>

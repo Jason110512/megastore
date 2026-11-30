@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>try{if(JSON.parse(localStorage.getItem('megastore.a11y.v2')||'{}').dark===true)document.documentElement.classList.add('a11y-dark')}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Mega Store{% endblock %}</title>
+{% load static %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+<style>
+  :root {
+    --pink-light:#f9c6e0; --pink-mid:#f06fa1; --pink-dark:#e03e7c;
+    --pink-deep:#c0246a; --purple:#8b5cf6; --purple-light:#c4b5fd;
+    --purple-soft:#e8e0f5; --text-dark:#2d1a2e; --text-mid:#5a4060;
+    --card-shadow:0 4px 20px rgba(224,62,124,0.13); --radius:14px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Poppins',sans-serif; background:#fdf0f7; color:var(--text-dark); min-height:100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width:240px; min-height:100vh;
+    background:linear-gradient(180deg,#f272a8 0%,#e03e7c 60%,#c0246a 100%);
+    display:flex; flex-direction:column; position:fixed; top:0; left:0; z-index:200;
+    box-shadow:4px 0 20px rgba(192,36,106,0.18);
+    transition:transform 0.3s ease;
+  }
+  .sidebar-brand {
+    padding:18px 16px; border-bottom:1px solid rgba(255,255,255,0.2);
+    text-decoration:none; display:block;
+    transition:background 0.2s;
+  }
+  .sidebar-brand:hover { background:rgba(255,255,255,0.1); }
+  .brand-title { font-family:'Playfair Display',serif; font-size:1.4rem; color:white; line-height:1.1; }
+  .brand-sub { color:rgba(255,255,255,0.7); font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; }
+  .sidebar-nav { flex:1; padding:10px 0; overflow-y:auto; }
+  .sidebar-nav a {
+    display:flex; align-items:center; gap:12px; padding:12px 20px;
+    color:rgba(255,255,255,0.88); text-decoration:none; font-size:0.88rem; font-weight:500;
+    transition:all 0.2s; border-left:3px solid transparent;
+  }
+  .sidebar-nav a:hover, .sidebar-nav a.active {
+    background:rgba(255,255,255,0.18); color:white; border-left-color:white;
+  }
+  .sidebar-nav a i { width:18px; text-align:center; font-size:0.95rem; }
+  .sidebar-logout { padding:14px 16px; }
+  .sidebar-logout a {
+    display:block; text-align:center; background:white; color:var(--pink-dark);
+    padding:10px; border-radius:10px; font-weight:600; text-decoration:none;
+    transition:all 0.2s; font-size:0.88rem;
+  }
+  .sidebar-logout a:hover { background:var(--pink-light); }
+
+  /* TOPBAR */
+  .topbar {
+    background:linear-gradient(90deg,#f272a8,#e879a8);
+    padding:0 20px; height:62px;
+    display:flex; align-items:center; justify-content:space-between;
+    box-shadow:0 2px 12px rgba(192,36,106,0.15); position:sticky; top:0; z-index:90;
+  }
+  .topbar-left { display:flex; align-items:center; gap:10px; }
+  .topbar-title { color:white; font-size:1.05rem; font-weight:600; }
+  .topbar-icons { display:flex; align-items:center; gap:12px; }
+  .topbar-icons a { color:white; font-size:1.05rem; position:relative; text-decoration:none; }
+  .badge-cart {
+    position:absolute; top:-6px; right:-8px; background:#ff4444;
+    color:white; border-radius:50%; width:17px; height:17px;
+    font-size:0.62rem; display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  /* MAIN */
+  .main-wrapper { margin-left:240px; min-height:100vh; }
+  .main-content { padding:24px; }
+
+  /* CARDS */
+  .stat-card {
+    background:white; border-radius:var(--radius); padding:20px;
+    box-shadow:var(--card-shadow); display:flex; align-items:center; gap:14px;
+    border:1px solid rgba(224,62,124,0.08);
+  }
+  .stat-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+  .stat-icon.pink { background:var(--pink-light); color:var(--pink-dark); }
+  .stat-icon.purple { background:var(--purple-soft); color:var(--purple); }
+  .stat-value { font-size:1.7rem; font-weight:700; color:var(--text-dark); line-height:1; }
+  .stat-label { font-size:0.8rem; color:var(--text-mid); margin-top:2px; }
+
+  /* TABLE */
+  .ms-table { width:100%; border-collapse:collapse; background:white; border-radius:var(--radius); overflow:hidden; box-shadow:var(--card-shadow); }
+  .ms-table th { background:var(--purple-soft); color:var(--purple); font-weight:600; font-size:0.82rem; padding:13px 14px; text-align:left; }
+  .ms-table td { padding:12px 14px; border-bottom:1px solid #f3e8f5; font-size:0.85rem; vertical-align:middle; }
+  .ms-table tr:last-child td { border-bottom:none; }
+  .ms-table tr:hover td { background:#fdf5fa; }
+
+  /* BUTTONS */
+  .btn-pink { background:var(--pink-dark); color:white; border:none; border-radius:8px; padding:8px 18px; font-weight:600; font-size:0.85rem; cursor:pointer; transition:all 0.2s; }
+  .btn-pink:hover { background:var(--pink-deep); color:white; }
+  .btn-outline-pink { background:transparent; color:var(--pink-dark); border:2px solid var(--pink-dark); border-radius:8px; padding:6px 14px; font-weight:600; font-size:0.82rem; cursor:pointer; transition:all 0.2s; }
+  .btn-outline-pink:hover { background:var(--pink-dark); color:white; }
+  .btn-danger-ms { background:#ef4444; color:white; border:none; border-radius:8px; padding:6px 14px; font-size:0.82rem; font-weight:600; cursor:pointer; }
+
+  /* PAGE HEADER */
+  .page-header { background:white; border-radius:var(--radius); padding:18px 22px; margin-bottom:20px; box-shadow:var(--card-shadow); }
+  .page-header h4 { font-weight:700; color:var(--text-dark); margin:0; font-size:1.05rem; }
+  .page-header p { font-size:0.82rem; color:var(--text-mid); margin:4px 0 0; }
+
+  /* PRODUCT CARD */
+  .product-card {
+    background:white; border-radius:14px; padding:16px; margin-bottom:12px;
+    box-shadow:0 4px 16px rgba(224,62,124,0.08); display:flex; align-items:center;
+    gap:14px; transition:box-shadow 0.2s,transform 0.2s;
+    border:1px solid rgba(224,62,124,0.06);
+  }
+  .product-card:hover { box-shadow:0 8px 28px rgba(224,62,124,0.16); transform:translateY(-2px); }
+  .product-thumb {
+    width:72px; height:72px; border-radius:12px; flex-shrink:0;
+    background:#f0eaf8; display:flex; align-items:center;
+    justify-content:center; color:#8b5cf6; font-size:1.8rem; overflow:hidden;
+  }
+  .product-thumb img { width:100%; height:100%; object-fit:cover; border-radius:12px; }
+
+  /* ALERTS */
+  .alert { border-radius:10px; font-size:0.85rem; }
+
+  /* STATUS BADGES */
+  .badge-pendiente { background:#fef3c7; color:#92400e; }
+  .badge-aprobado  { background:#d1fae5; color:#065f46; }
+  .badge-enviado   { background:#dbeafe; color:#1e40af; }
+  .badge-entregado { background:#e0e7ff; color:#3730a3; }
+  .badge-cancelado { background:#fee2e2; color:#991b1b; }
+  .status-badge { padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:600; }
+
+  /* HAMBURGER */
+  .hamburger-btn {
+    display:none; align-items:center; justify-content:center;
+    width:36px; height:36px; background:rgba(255,255,255,0.2);
+    border:none; border-radius:8px; color:white; font-size:1.1rem;
+    cursor:pointer; flex-shrink:0;
+  }
+  .sidebar-overlay {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.5); z-index:199;
+  }
+  .sidebar-overlay.show { display:block; }
+
+  /* RESPONSIVE */
+  @media (max-width:768px) {
+    .sidebar { transform:translateX(-100%); }
+    .sidebar.open { transform:translateX(0); }
+    .main-wrapper { margin-left:0 !important; }
+    .topbar { padding:0 14px; height:56px; }
+    .topbar-title { font-size:0.9rem; }
+    .hamburger-btn { display:flex; }
+    .main-content { padding:14px; }
+    .stat-value { font-size:1.4rem; }
+    .page-header { padding:14px 16px; }
+  }
+  @media (min-width:769px) and (max-width:992px) {
+    .sidebar { width:200px; }
+    .main-wrapper { margin-left:200px; }
+  }
+</style>
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+{% block body %}
+<div style="display:flex;">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <!-- Logo clickeable → catálogo -->
+    <a href="{% url 'catalogo' %}" class="sidebar-brand">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <i class="fas fa-shopping-bag" style="color:white;font-size:1.5rem;"></i>
+        <div>
+          <div class="brand-title">MEGA<br>STORE</div>
+          <div class="brand-sub">Tu tienda</div>
+        </div>
+      </div>
+    </a>
+
+    <div class="sidebar-nav">
+      {% block sidebar_nav %}{% endblock %}
+    </div>
+
+    <div class="sidebar-logout">
+      {% if request.user.is_authenticated or request.session.es_admin %}
+        <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Salir</a>
+      {% else %}
+        <a href="{% url 'login' %}"><i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main-wrapper w-100">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <span class="topbar-title">{% block topbar_title %}Mega Store{% endblock %}</span>
+      </div>
+      <div class="topbar-icons">
+        {% block topbar_icons %}
+        {% if request.user.is_authenticated %}
+          <a href="{% url 'envio' %}" title="Carrito" style="position:relative;">
+            <i class="fas fa-shopping-cart"></i>
+            {% if cart_count > 0 %}<span class="badge-cart">{{ cart_count }}</span>{% endif %}
+          </a>
+          <a href="{% url 'mis_ordenes' %}" title="Mis órdenes"><i class="fas fa-bell"></i></a>
+          <a href="{% url 'perfil' %}" title="Mi perfil">
+            <i class="fas fa-user-circle"></i>
+          </a>
+        {% elif request.session.es_admin %}
+          <a href="{% url 'admin_pedidos' %}" title="Pedidos">
+            <i class="fas fa-bell"></i>
+          </a>
+          <span style="color:rgba(255,255,255,0.7);font-size:0.8rem;">
+            <i class="fas fa-shield-alt me-1"></i>{{ request.session.admin_username }}
+          </span>
+        {% else %}
+          <a href="{% url 'login' %}" style="background:white;color:#e03e7c;padding:6px 14px;border-radius:20px;font-weight:700;font-size:0.78rem;text-decoration:none;">
+            <i class="fas fa-sign-in-alt me-1"></i>Login
+          </a>
+          <a href="{% url 'registro' %}" style="background:#e03e7c;color:white;padding:6px 14px;border-radius:20px;font-weight:700;font-size:0.78rem;text-decoration:none;">
+            <i class="fas fa-user-plus me-1"></i>Registro
+          </a>
+        {% endif %}
+        {% endblock %}
+      </div>
+    </div>
+
+    <div class="main-content">
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="alert alert-{% if msg.tags == 'error' %}danger{% else %}{{ msg.tags }}{% endif %} alert-dismissible fade show" role="alert">
+            {{ msg }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/main.js' %}"></script>
+<script>
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+document.querySelectorAll('.sidebar-nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth <= 768) closeSidebar();
+  });
+});
+// Auto-dismiss alerts
+document.querySelectorAll('.alert').forEach(a => {
+  setTimeout(() => bootstrap.Alert.getOrCreateInstance(a)?.close(), 4000);
+});
+</script>
+{% block extra_js %}{% endblock %}
+{% include 'chatbot/widget.html' %}
+</body>
+</html>

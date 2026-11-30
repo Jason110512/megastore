@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard – Mega Store Admin{% endblock %}
+{% block topbar_title %}Panel de Administración{% endblock %}
+
+{% block topbar_icons %}
+<a href="{% url 'admin_pedidos' %}" title="Pedidos"><i class="fas fa-bell"></i></a>
+<a href="{% url 'logout' %}" title="Salir"><i class="fas fa-sign-out-alt"></i></a>
+{% endblock %}
+
+{% block sidebar_nav %}
+<a href="{% url 'admin_dashboard' %}" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+<a href="{% url 'admin_productos' %}"><i class="fas fa-box"></i> Productos</a>
+<a href="{% url 'gestion_usuarios' %}"><i class="fas fa-users"></i> Usuarios</a>
+<a href="{% url 'admin_pedidos' %}"><i class="fas fa-clipboard-list"></i> Pedidos</a>
+<a href="{% url 'mis_facturas' %}"><i class="fas fa-file-invoice"></i> Facturas</a>
+{% endblock %}
+
+{% block content %}
+<div style="background:linear-gradient(135deg,#fdf5fb,#f0eaf8);border-radius:14px;padding:18px 22px;margin-bottom:20px;border-left:4px solid #e03e7c;">
+  <h5 style="font-weight:700;margin:0;color:#2d1a2e;">¡Bienvenido al Panel de Administración!</h5>
+  <p style="color:#888;font-size:0.83rem;margin:4px 0 0;">Mega Store — Gestión completa de tu tienda</p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon pink"><i class="fas fa-box"></i></div>
+      <div><div class="stat-value">{{ total_productos }}</div><div class="stat-label">Productos</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon purple"><i class="fas fa-clipboard-list"></i></div>
+      <div><div class="stat-value">{{ total_ordenes }}</div><div class="stat-label">Ordenes</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon pink"><i class="fas fa-dollar-sign"></i></div>
+      <div><div class="stat-value" style="font-size:1.2rem;">${{ total_ventas|floatformat:0 }}</div><div class="stat-label">Ventas</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+      <div><div class="stat-value">{{ total_clientes }}</div><div class="stat-label">Clientes</div></div>
+    </div>
+  </div>
+</div>
+
+<div style="background:white;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(224,62,124,0.08);">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+    <h6 style="font-weight:700;color:#e03e7c;margin:0;">Últimas Órdenes</h6>
+    <a href="{% url 'admin_pedidos' %}" style="font-size:0.82rem;color:#8b5cf6;text-decoration:none;font-weight:600;">Ver todas →</a>
+  </div>
+
+  <!-- Mobile cards -->
+  <div class="d-lg-none">
+    {% for orden in ultimas_ordenes %}
+    <div style="background:#fdf5fb;border-radius:10px;padding:12px;margin-bottom:8px;border:1px solid #f0ddf5;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <span style="font-weight:700;font-size:0.88rem;">#{{ orden.id }} — {{ orden.usuario.nombre_completo|default:orden.usuario.username }}</span>
+        <span class="status-badge badge-{{ orden.estado }}">{{ orden.get_estado_display }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.78rem;color:#aaa;">{{ orden.fecha|date:"d/m/Y" }}</span>
+        <span style="font-weight:800;color:#e03e7c;">${{ orden.total|floatformat:0 }}</span>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:6px;">
+        {% if orden.estado == 'pendiente' %}
+        <form method="POST" action="{% url 'aprobar_orden' orden.id %}">
+          {% csrf_token %}
+          <button type="submit" style="background:#10b981;color:white;border:none;border-radius:8px;padding:5px 12px;font-size:0.75rem;font-weight:600;cursor:pointer;">Aprobar</button>
+        </form>
+        {% endif %}
+        <form method="POST" action="{% url 'eliminar_orden' orden.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn-danger-ms" style="padding:5px 12px;font-size:0.75rem;" onclick="return confirm('¿Eliminar orden #{{ orden.id }}?')">Eliminar</button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p style="text-align:center;color:#bbb;padding:20px;">Sin órdenes aún.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Desktop tabla -->
+  <div class="d-none d-lg-block" style="overflow-x:auto;">
+    <table class="ms-table">
+      <thead>
+        <tr><th>#</th><th>Cliente</th><th>Productos</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acción</th></tr>
+      </thead>
+      <tbody>
+        {% for orden in ultimas_ordenes %}
+        <tr>
+          <td><strong>#{{ orden.id }}</strong></td>
+          <td>{{ orden.usuario.nombre_completo|default:orden.usuario.username }}</td>
+          <td style="font-size:0.78rem;color:#888;">{{ orden.items.first.producto.nombre|default:"—" }}</td>
+          <td style="font-size:0.82rem;">{{ orden.fecha|date:"d/m/Y" }}</td>
+          <td><strong style="color:#e03e7c;">${{ orden.total|floatformat:0 }}</strong></td>
+          <td><span class="status-badge badge-{{ orden.estado }}">{{ orden.get_estado_display }}</span></td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              {% if orden.estado == 'pendiente' %}
+              <form method="POST" action="{% url 'aprobar_orden' orden.id %}">
+                {% csrf_token %}
+                <button type="submit" style="background:#10b981;color:white;border:none;border-radius:8px;padding:5px 12px;font-size:0.78rem;font-weight:600;cursor:pointer;">Aprobar</button>
+              </form>
+              {% endif %}
+              <form method="POST" action="{% url 'eliminar_orden' orden.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-danger-ms" style="font-size:0.78rem;" onclick="return confirm('¿Eliminar orden #{{ orden.id }}?')">Eliminar</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align:center;color:#bbb;padding:30px;">Sin órdenes aún.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

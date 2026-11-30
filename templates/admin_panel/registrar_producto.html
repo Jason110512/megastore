@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }} – Mega Store{% endblock %}
+{% block topbar_title %}{{ titulo }}{% endblock %}
+
+{% block topbar_icons %}
+<a href="{% url 'admin_pedidos' %}"><i class="fas fa-bell"></i></a>
+<a href="#"><i class="fas fa-shopping-cart"></i></a>
+{% endblock %}
+
+{% block sidebar_nav %}
+<a href="{% url 'admin_dashboard' %}"><i class="fas fa-home"></i> Menu Principal</a>
+<a href="{% url 'admin_productos' %}" class="active"><i class="fas fa-box"></i> Productos</a>
+<a href="{% url 'admin_pedidos' %}"><i class="fas fa-clipboard-list"></i> Ordenes</a>
+<a href="{% url 'gestion_usuarios' %}"><i class="fas fa-users"></i> Usuarios</a>
+<a href="#"><i class="fas fa-paper-plane"></i> Envios</a>
+<a href="{% url 'mis_facturas' %}"><i class="fas fa-file-invoice"></i> Facturas</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between">
+  <div>
+    <h4>{{ titulo }}</h4>
+    <p>Conoce nuestras sucursales. Estamos ubicados para servirte mejor</p>
+  </div>
+  <button type="submit" form="productoForm" class="btn-purple btn">
+    <i class="fas fa-save me-1"></i> {{ titulo }}
+  </button>
+</div>
+
+<form method="POST" enctype="multipart/form-data" id="productoForm">
+  {% csrf_token %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div style="background:white;border-radius:14px;padding:28px;box-shadow:0 4px 20px rgba(224,62,124,0.1);">
+        <h6 style="font-weight:700;color:#2d1a2e;margin-bottom:20px;">Producto</h6>
+
+        <div class="mb-3">
+          <label class="form-label">Nombre del producto:</label>
+          <input type="text" name="nombre" class="form-control" placeholder="Escribe el nombre......"
+            value="{{ form.nombre.value|default:'' }}" required>
+          {% if form.nombre.errors %}<div style="font-size:0.78rem;color:#dc2626;">{{ form.nombre.errors.0 }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripcion</label>
+          <textarea name="descripcion" class="form-control" rows="3" placeholder="Escribe una descripcion....">{{ form.descripcion.value|default:'' }}</textarea>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label">Precio</label>
+            <input type="number" name="precio" class="form-control" placeholder="$0.00" step="0.01"
+              value="{{ form.precio.value|default:'' }}" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Categoria</label>
+            <select name="categoria" class="form-select">
+              <option value="">Selecciona Categoria...</option>
+              {% for cat in form.categoria.field.queryset %}
+                <option value="{{ cat.id }}" {% if form.categoria.value|stringformat:"s" == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.nombre }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label">Stock</label>
+            <input type="number" name="stock" class="form-control" placeholder="Cantidad de inventario..."
+              value="{{ form.stock.value|default:'' }}" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Estrellas (1-5)</label>
+            <select name="estrellas" class="form-select">
+              {% for i in "12345" %}
+                <option value="{{ forloop.counter }}" {% if form.estrellas.value == forloop.counter %}selected{% endif %}>{{ forloop.counter }} ⭐</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-check mb-3">
+          <input type="checkbox" name="disponible" class="form-check-input" id="disponible"
+            {% if form.disponible.value %}checked{% endif %}>
+          <label class="form-check-label" for="disponible">Disponible</label>
+        </div>
+
+        <!-- Dirección de la tienda -->
+        <div style="background:#fdf5fb;border-radius:10px;padding:16px;margin-top:16px;">
+          <div class="row">
+            <div class="col-md-6">
+              <div style="font-size:0.83rem;color:#666;"><i class="fas fa-map-marker-alt me-1" style="color:#8b5cf6;"></i>Mega Store Centro Ciudad</div>
+              <div style="font-size:0.8rem;color:#aaa;">Calle Principla #123, Centro Ciudad</div>
+              <div style="font-size:0.8rem;color:#aaa;"><i class="fas fa-phone me-1"></i>(123)456-674</div>
+            </div>
+            <div class="col-md-6">
+              <div style="font-size:0.83rem;color:#666;"><i class="fas fa-map-pin me-1" style="color:#8b5cf6;"></i>Megas Store</div>
+              <div style="font-size:0.8rem;color:#aaa;">Avenida Norte #456, Ciudad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEN -->
+    <div class="col-lg-4">
+      <div style="background:white;border-radius:14px;padding:24px;box-shadow:0 4px 20px rgba(224,62,124,0.1);">
+        <label class="form-label fw-bold">Imagen</label>
+        <div style="background:#f5f0fa;border-radius:12px;padding:24px;text-align:center;border:2px dashed #c4b5fd;cursor:pointer;"
+          onclick="document.getElementById('imgInput').click()">
+          {% if producto and producto.imagen %}
+            <img src="{{ producto.imagen.url }}" id="previewImg" style="max-height:140px;border-radius:8px;margin-bottom:8px;">
+          {% else %}
+            <i class="fas fa-image" id="imgIcon" style="font-size:2.5rem;color:#c4b5fd;margin-bottom:8px;display:block;"></i>
+          {% endif %}
+          <div style="font-weight:600;color:#8b5cf6;font-size:0.88rem;">
+            <i class="fas fa-upload me-1"></i> SUBIR IMAGEN
+          </div>
+          <div style="font-size:0.75rem;color:#aaa;margin-top:6px;">Formatos permitidos: JPG, PNG<br>Tamaño máximo 5MB</div>
+        </div>
+        <input type="file" id="imgInput" name="imagen" accept=".jpg,.jpeg,.png" style="display:none;" onchange="previewImage(event)">
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function previewImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    document.getElementById('imgIcon') && (document.getElementById('imgIcon').style.display = 'none');
+    let img = document.getElementById('previewImg');
+    if (!img) {
+      img = document.createElement('img');
+      img.id = 'previewImg';
+      img.style = 'max-height:140px;border-radius:8px;margin-bottom:8px;';
+      document.getElementById('imgInput').previousElementSibling.insertBefore(img, document.getElementById('imgInput').previousElementSibling.firstChild);
+    }
+    img.src = evt.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Editar Usuario – Mega Store{% endblock %}
+{% block topbar_title %}Editar Usuario{% endblock %}
+
+{% block sidebar_nav %}
+<a href="{% url 'admin_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+<a href="{% url 'admin_productos' %}"><i class="fas fa-box"></i> Productos</a>
+<a href="{% url 'gestion_usuarios' %}" class="active"><i class="fas fa-users"></i> Usuarios</a>
+<a href="{% url 'admin_pedidos' %}"><i class="fas fa-clipboard-list"></i> Pedidos</a>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .ms-label { font-size:0.82rem; font-weight:600; color:#5a4060; margin-bottom:5px; display:block; }
+  .ms-input { width:100%; padding:11px 14px; border:2px solid #f0ddf5; border-radius:10px; font-size:0.9rem; font-family:'Poppins',sans-serif; background:#fdf5fb; outline:none; transition:border-color 0.2s; }
+  .ms-input:focus { border-color:#e03e7c; background:white; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="max-width:560px;margin:0 auto;">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+    <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#f06fa1,#e03e7c);display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;font-weight:800;flex-shrink:0;">
+      {{ usuario.nombre_completo|first|upper|default:usuario.username|first|upper }}
+    </div>
+    <div>
+      <h5 style="font-weight:800;margin:0;">{{ usuario.username }}</h5>
+      <p style="color:#aaa;font-size:0.82rem;margin:0;">Editando datos del usuario</p>
+    </div>
+  </div>
+
+  <div style="background:white;border-radius:14px;padding:24px;box-shadow:0 4px 20px rgba(224,62,124,0.08);">
+    <form method="POST">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="ms-label"><i class="fas fa-user me-1" style="color:#e03e7c;"></i>Nombre Completo</label>
+        <input type="text" name="nombre_completo" class="ms-input" value="{{ form.nombre_completo.value|default:'' }}" placeholder="Nombre completo">
+        {% if form.nombre_completo.errors %}<div style="font-size:0.75rem;color:#dc2626;margin-top:3px;">{{ form.nombre_completo.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="mb-3">
+        <label class="ms-label"><i class="fas fa-at me-1" style="color:#8b5cf6;"></i>Usuario</label>
+        <input type="text" name="username" class="ms-input" value="{{ form.username.value|default:'' }}" placeholder="Nombre de usuario">
+        {% if form.username.errors %}<div style="font-size:0.75rem;color:#dc2626;margin-top:3px;">{{ form.username.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="mb-3">
+        <label class="ms-label"><i class="fas fa-envelope me-1" style="color:#8b5cf6;"></i>Correo Electrónico</label>
+        <input type="email" name="correo" class="ms-input" value="{{ form.correo.value|default:'' }}" placeholder="correo@email.com">
+        {% if form.correo.errors %}<div style="font-size:0.75rem;color:#dc2626;margin-top:3px;">{{ form.correo.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="mb-3">
+        <label class="ms-label"><i class="fas fa-shield-alt me-1" style="color:#e03e7c;"></i>Rol</label>
+        <select name="rol" class="ms-input form-select">
+          <option value="cliente" {% if form.rol.value == 'cliente' %}selected{% endif %}>Cliente</option>
+          <option value="admin"   {% if form.rol.value == 'admin'   %}selected{% endif %}>Administrador</option>
+        </select>
+      </div>
+      <div class="mb-4">
+        <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fdf5fb;border-radius:10px;cursor:pointer;" onclick="document.getElementById('activo_check').click()">
+          <input type="checkbox" name="activo" id="activo_check" class="form-check-input" style="width:20px;height:20px;" {% if form.activo.value %}checked{% endif %}>
+          <label for="activo_check" style="font-size:0.88rem;font-weight:600;color:#2d1a2e;margin:0;cursor:pointer;">
+            <i class="fas fa-eye me-1" style="color:#10b981;"></i>Usuario Activo
+            <div style="font-size:0.73rem;color:#aaa;font-weight:400;">El usuario puede iniciar sesión</div>
+          </label>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button type="submit" class="btn btn-pink">
+          <i class="fas fa-save me-1"></i>Guardar cambios
+        </button>
+        <a href="{% url 'gestion_usuarios' %}" class="btn" style="background:#e5e7eb;border-radius:10px;color:#374151;text-decoration:none;padding:8px 18px;font-weight:600;">
+          Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

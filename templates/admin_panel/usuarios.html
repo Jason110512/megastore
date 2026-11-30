@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}Usuarios – Mega Store Admin{% endblock %}
+{% block topbar_title %}Gestión de Usuarios{% endblock %}
+
+{% block topbar_icons %}
+<a href="{% url 'admin_pedidos' %}"><i class="fas fa-bell"></i></a>
+<a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i></a>
+{% endblock %}
+
+{% block sidebar_nav %}
+<a href="{% url 'admin_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+<a href="{% url 'admin_productos' %}"><i class="fas fa-box"></i> Productos</a>
+<a href="{% url 'gestion_usuarios' %}" class="active"><i class="fas fa-users"></i> Usuarios</a>
+<a href="{% url 'admin_pedidos' %}"><i class="fas fa-clipboard-list"></i> Pedidos</a>
+<a href="{% url 'mis_facturas' %}"><i class="fas fa-file-invoice"></i> Facturas</a>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .user-card {
+    background: white; border-radius: 14px; padding: 16px;
+    margin-bottom: 10px; box-shadow: 0 4px 14px rgba(224,62,124,0.08);
+    display: flex; align-items: center; gap: 14px;
+    border: 1px solid rgba(224,62,124,0.06);
+  }
+  .user-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 800; color: white; flex-shrink: 0;
+  }
+  .user-info { flex: 1; min-width: 0; }
+  .user-nombre { font-weight: 700; color: #2d1a2e; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-username { font-size: 0.78rem; color: #aaa; }
+  .user-correo { font-size: 0.78rem; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .rol-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .rol-admin { background: #ede9fe; color: #7c3aed; }
+  .rol-cliente { background: #fce7f3; color: #db2777; }
+  .activo-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .activo-si { background: #d1fae5; color: #065f46; }
+  .activo-no { background: #fee2e2; color: #991b1b; }
+  .user-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .filter-bar { background: white; border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(224,62,124,0.08); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+  <h5 style="font-weight:800;margin:0;">Usuarios <span style="font-size:0.8rem;color:#aaa;font-weight:400;">({{ usuarios.count }} total)</span></h5>
+</div>
+
+<!-- FILTRO -->
+<div class="filter-bar">
+  <form method="GET" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <div style="position:relative;flex:1;min-width:160px;">
+      <i class="fas fa-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#e03e7c;font-size:0.85rem;"></i>
+      <input type="text" name="q" placeholder="Buscar usuario..." value="{{ request.GET.q|default:'' }}"
+        style="width:100%;padding:9px 14px 9px 36px;border:2px solid #f0ddf5;border-radius:10px;background:#fdf5fb;font-size:0.85rem;outline:none;font-family:'Poppins',sans-serif;">
+    </div>
+    <select name="rol" class="form-select" style="max-width:160px;border:2px solid #f0ddf5;border-radius:10px;background:#fdf5fb;font-size:0.85rem;" onchange="this.form.submit()">
+      <option value="">Todos los roles</option>
+      <option value="cliente" {% if request.GET.rol == 'cliente' %}selected{% endif %}>Clientes</option>
+      <option value="admin"   {% if request.GET.rol == 'admin'   %}selected{% endif %}>Admins</option>
+    </select>
+    <button type="submit" class="btn btn-pink btn-sm px-3"><i class="fas fa-search"></i></button>
+    {% if request.GET.q or request.GET.rol %}
+    <a href="{% url 'gestion_usuarios' %}" style="background:#f0ddf5;color:#8b5cf6;border-radius:8px;padding:7px 12px;font-size:0.82rem;font-weight:600;text-decoration:none;">✕</a>
+    {% endif %}
+  </form>
+</div>
+
+<!-- LISTA USUARIOS -->
+{% for usuario in usuarios %}
+<div class="user-card">
+  <div class="user-avatar" style="background:{% if usuario.rol == 'admin' %}linear-gradient(135deg,#8b5cf6,#7c3aed){% else %}linear-gradient(135deg,#f06fa1,#e03e7c){% endif %};">
+    {{ usuario.nombre_completo|first|upper|default:usuario.username|first|upper }}
+  </div>
+  <div class="user-info">
+    <div class="user-nombre">{{ usuario.nombre_completo|default:usuario.username }}</div>
+    <div class="user-username">@{{ usuario.username }}</div>
+    <div class="user-correo">{{ usuario.correo|default:usuario.email|default:"Sin correo" }}</div>
+    <div class="user-badges">
+      <span class="rol-badge rol-{{ usuario.rol }}">{{ usuario.get_rol_display }}</span>
+      <span class="activo-badge {% if usuario.activo %}activo-si{% else %}activo-no{% endif %}">
+        {% if usuario.activo %}Activo{% else %}Inactivo{% endif %}
+      </span>
+      <span style="font-size:0.68rem;color:#aaa;">Desde {{ usuario.fecha_registro|date:"d/m/Y" }}</span>
+    </div>
+  </div>
+  <div class="user-actions">
+    <a href="{% url 'editar_usuario' usuario.id %}" class="btn btn-outline-pink btn-sm" title="Editar">
+      <i class="fas fa-edit"></i>
+    </a>
+    <a href="{% url 'toggle_usuario' usuario.id %}" class="btn btn-sm"
+      style="background:{% if usuario.activo %}#fef3c7{% else %}#d1fae5{% endif %};color:{% if usuario.activo %}#92400e{% else %}#065f46{% endif %};border-radius:8px;padding:6px 10px;"
+      title="{% if usuario.activo %}Desactivar{% else %}Activar{% endif %}">
+      <i class="fas fa-{% if usuario.activo %}ban{% else %}check{% endif %}"></i>
+    </a>
+    {% if usuario.id != request.user.id %}
+    <form method="POST" action="{% url 'eliminar_usuario' usuario.id %}">
+      {% csrf_token %}
+      <button type="submit" class="btn-danger-ms" style="padding:6px 10px;" onclick="return confirm('¿Eliminar usuario {{ usuario.username }}?')">
+        <i class="fas fa-trash"></i>
+      </button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% empty %}
+<div style="text-align:center;padding:60px;background:white;border-radius:14px;">
+  <i class="fas fa-users" style="font-size:3rem;color:#f0ddf5;margin-bottom:12px;display:block;"></i>
+  <p style="color:#bbb;">No se encontraron usuarios</p>
+</div>
+{% endfor %}
+{% endblock %}

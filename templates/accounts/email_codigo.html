@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es"><body style="margin:0;padding:24px;background:#fdf0f7;font-family:Arial,Helvetica,sans-serif;color:#2d1a2e;">
+  <div style="max-width:440px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px;border:1px solid #f0c4da;">
+    <div style="text-align:center;font-size:22px;font-weight:bold;color:#d6336c;letter-spacing:1px;">🛍️ MEGA STORE</div>
+    <p style="margin:24px 0 8px;font-size:15px;">{% if proposito == 'registro' %}Para confirmar tu correo{% else %}Para iniciar sesión{% endif %} escribe este código:</p>
+    <div style="text-align:center;margin:18px 0;font-size:34px;font-weight:bold;letter-spacing:10px;color:#7c3aed;">{{ codigo }}</div>
+    <p style="font-size:13px;color:#6f5470;margin:0 0 8px;">Vence en {{ minutos }} minutos y solo sirve una vez.</p>
+    <p style="font-size:13px;color:#6f5470;margin:0 0 8px;"><strong>Nunca lo compartas</strong> con nadie, ni siquiera con Mega Store.</p>
+    <p style="font-size:12px;color:#8a7a8b;margin:18px 0 0;">Si tú no lo pediste, ignora este mensaje: tu cuenta sigue protegida y nadie puede entrar sin este código.</p>
+  </div>
+</body></html>

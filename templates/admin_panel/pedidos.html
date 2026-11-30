@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Pedidos – Mega Store Admin{% endblock %}
+{% block topbar_title %}Gestión de Pedidos{% endblock %}
+
+{% block topbar_icons %}
+<a href="{% url 'admin_pedidos' %}"><i class="fas fa-bell"></i></a>
+<a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i></a>
+{% endblock %}
+
+{% block sidebar_nav %}
+<a href="{% url 'admin_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+<a href="{% url 'admin_productos' %}"><i class="fas fa-box"></i> Productos</a>
+<a href="{% url 'gestion_usuarios' %}"><i class="fas fa-users"></i> Usuarios</a>
+<a href="{% url 'admin_pedidos' %}" class="active"><i class="fas fa-clipboard-list"></i> Pedidos</a>
+<a href="{% url 'mis_facturas' %}"><i class="fas fa-file-invoice"></i> Facturas</a>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .pedido-card {
+    background: white; border-radius: 14px; padding: 18px;
+    margin-bottom: 12px; box-shadow: 0 4px 16px rgba(224,62,124,0.08);
+    border: 1px solid rgba(224,62,124,0.06);
+  }
+  .pedido-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 10px; flex-wrap: wrap; gap: 8px;
+  }
+  .pedido-id { font-weight: 800; color: #2d1a2e; font-size: 0.95rem; }
+  .pedido-cliente { font-size: 0.82rem; color: #888; margin-top: 2px; }
+  .pedido-fecha { font-size: 0.75rem; color: #aaa; }
+  .pedido-body { background: #fdf5fb; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .pedido-item { font-size: 0.82rem; color: #555; margin-bottom: 3px; }
+  .pedido-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pedido-total { font-size: 1.1rem; font-weight: 800; color: #e03e7c; }
+  .pedido-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn-aprobar { background: #10b981; color: white; border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; }
+  .btn-aprobar:hover { background: #059669; }
+  .filter-bar { background: white; border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(224,62,124,0.08); }
+  .status-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+  .badge-pendiente { background: #fef3c7; color: #92400e; }
+  .badge-aprobado  { background: #d1fae5; color: #065f46; }
+  .badge-enviado   { background: #dbeafe; color: #1e40af; }
+  .badge-entregado { background: #e0e7ff; color: #3730a3; }
+  .badge-cancelado { background: #fee2e2; color: #991b1b; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+  <h5 style="font-weight:800;margin:0;">Pedidos <span style="font-size:0.8rem;color:#aaa;font-weight:400;">({{ ordenes.count }} total)</span></h5>
+</div>
+
+<!-- FILTRO POR ESTADO -->
+<div class="filter-bar">
+  <form method="GET" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <label style="font-size:0.82rem;font-weight:600;color:#5a4060;">Filtrar por estado:</label>
+    <select name="estado" class="form-select" style="max-width:180px;border:2px solid #f0ddf5;border-radius:10px;background:#fdf5fb;font-size:0.85rem;" onchange="this.form.submit()">
+      <option value="">Todos los estados</option>
+      <option value="pendiente"  {% if estado_sel == 'pendiente'  %}selected{% endif %}>⏳ Pendiente</option>
+      <option value="aprobado"   {% if estado_sel == 'aprobado'   %}selected{% endif %}>✅ Aprobado</option>
+      <option value="enviado"    {% if estado_sel == 'enviado'    %}selected{% endif %}>🚚 Enviado</option>
+      <option value="entregado"  {% if estado_sel == 'entregado'  %}selected{% endif %}>📦 Entregado</option>
+      <option value="cancelado"  {% if estado_sel == 'cancelado'  %}selected{% endif %}>❌ Cancelado</option>
+    </select>
+    {% if estado_sel %}
+    <a href="{% url 'admin_pedidos' %}" style="background:#f0ddf5;color:#8b5cf6;border-radius:8px;padding:7px 14px;font-size:0.82rem;font-weight:600;text-decoration:none;">✕ Limpiar</a>
+    {% endif %}
+  </form>
+</div>
+
+<!-- PEDIDOS -->
+{% for orden in ordenes %}
+<div class="pedido-card">
+  <div class="pedido-header">
+    <div>
+      <div class="pedido-id"># Orden {{ orden.id }}</div>
+      <div class="pedido-cliente"><i class="fas fa-user me-1" style="color:#c4b5fd;"></i>{{ orden.usuario.nombre_completo|default:orden.usuario.username }}</div>
+      <div class="pedido-fecha"><i class="fas fa-calendar me-1"></i>{{ orden.fecha|date:"d/m/Y H:i" }}h</div>
+    </div>
+    <span class="status-badge badge-{{ orden.estado }}">{{ orden.get_estado_display }}</span>
+  </div>
+
+  <div class="pedido-body">
+    {% for item in orden.items.all %}
+    <div class="pedido-item"><i class="fas fa-box me-1" style="color:#c4b5fd;"></i>{{ item.cantidad }}× {{ item.producto.nombre }} — ${{ item.subtotal|floatformat:0 }}</div>
+    {% endfor %}
+    {% if orden.direccion %}
+    <div class="pedido-item" style="margin-top:6px;color:#aaa;"><i class="fas fa-map-marker-alt me-1"></i>{{ orden.direccion }}, {{ orden.ciudad }}, {{ orden.estado_envio }}</div>
+    {% endif %}
+    <div class="pedido-item" style="color:#aaa;"><i class="fas fa-credit-card me-1"></i>{{ orden.metodo_pago }}</div>
+  </div>
+
+  <div class="pedido-footer">
+    <div class="pedido-total">${{ orden.total|floatformat:0 }}</div>
+    <div class="pedido-actions">
+      {% if orden.estado == 'pendiente' %}
+      <form method="POST" action="{% url 'aprobar_orden' orden.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-aprobar"><i class="fas fa-check me-1"></i>Aprobar</button>
+      </form>
+      {% endif %}
+      <form method="POST" action="{% url 'eliminar_orden' orden.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-danger-ms" onclick="return confirm('¿Eliminar orden #{{ orden.id }}?')">
+          <i class="fas fa-trash me-1"></i>Eliminar
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% empty %}
+<div style="text-align:center;padding:60px;background:white;border-radius:14px;">
+  <i class="fas fa-clipboard-list" style="font-size:3rem;color:#f0ddf5;margin-bottom:12px;display:block;"></i>
+  <p style="color:#bbb;">No hay pedidos{% if estado_sel %} con estado "{{ estado_sel }}"{% endif %}</p>
+</div>
+{% endfor %}
+{% endblock %}

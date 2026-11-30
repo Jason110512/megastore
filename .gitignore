@@ -1,0 +1,8 @@
+.env
+db.sqlite3
+venv/
+__pycache__/
+*.pyc
+media/
+staticfiles/
+backup_antes_chatbot_*/
